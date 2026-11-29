@@ -1,11 +1,12 @@
-# Simply Sprinklers LI — SEO files (built Nov 29, 2026)
+# Simply Sprinklers LI — SEO files (built Nov 29, 2026; rebuilt same day to match the homepage)
 
 ## What is in this folder
 
 | File | What it is |
 |---|---|
-| `robots.txt` | Tells search engines they may crawl the site, and points to the sitemap. |
-| `sitemap.xml` | Lists every page for Google. Submit it in Search Console (step 3 below). |
+| `index.html` | Your homepage, with one change only: the Services panel items now link to the new pages. Upload it to replace the live homepage. |
+| `robots.txt` | Tells search engines they may crawl the site, and points to the sitemap. Already live — no need to re-upload. |
+| `sitemap.xml` | Lists every page for Google. Already live — no need to re-upload. |
 | `sprinkler-installation.html` | Service page: underground sprinkler installation on Long Island. |
 | `sprinkler-repair.html` | Service page: sprinkler repair on Long Island. |
 | `spring-startup.html` | Service page: spring startup. |
@@ -13,25 +14,37 @@
 | `backflow-testing.html` | Service page: annual backflow testing. |
 | `service-area.html` | Service-area page: Nassau County towns. |
 
-Every HTML page is a complete standalone page in the same style as the current site: same logo (`/assets/logo-w-contact.png`), same address/phone/email, same nav, and LocalBusiness schema markup so Google understands the business. Each page has a keyword-first title, a meta description, one H1, and internal links to the other service pages.
+## What the rebuild changed (Nov 29, final version)
+
+The first version used a header, footer, and CSS I invented. This version uses the real thing, taken from the actual `index.html`:
+
+- Every page links the site's own stylesheet: `<link rel="stylesheet" href="/style.css">`. That is the file that controls responsiveness (breakpoints at 768, 720, 560, and 520 px), so these pages are responsive exactly like the homepage — no separate CSS needed, and no style.css is included in this zip because the live one is already on the server.
+- The header is the homepage's header: the nav bar (logo, Home, About us, Services, mail link) and the green promo banner underneath it. The pages also load the same Font Awesome kit and Google Fonts import as the homepage, so the icons and type match. (The Home link is the one addition to the homepage's nav — the logo also links home, as on the homepage, but an explicit Home link makes the way back obvious.)
+- The footer is exactly the homepage's footer: logo (the `logo-w-contact.png` version), copyright, design credit — nothing added.
+- The middle content is unchanged from the first version.
+- The Services panel and the Contact & Location panel are the homepage's own panels, copied exactly. On every page the Services panel items link to the service pages; the Contact panel has the address, phone, and text links.
+- A small inline script at the bottom of each page wires up the header controls: the promo banner's × button, Services, and About us. (The homepage itself uses its own `apps.js` for this; the new pages carry their own copy of the same behaviour so they work standalone.)
+- The call-to-action boxes use the site's own `.homepage-message` card style, and bullet lists use its `.services-list` style, so everything looks like it belongs to the site.
+- One thing to know: the promo banner text on the new pages is a snapshot of the homepage's current promo ("Ask us about our Installation packages!" / "Recommend your friends for a chance to get a Free 2027 Sprinkler Contract!"). The homepage loads its promo text dynamically, so if the promo changes, update the same two lines in the new pages to match.
 
 ## Step 1 — Upload
 
-Upload all 8 files to the **root** of `simplysprinklersli.com` (the same folder the homepage `index.html` lives in), so the pages are live at e.g. `https://www.simplysprinklersli.com/sprinkler-repair.html`. Then open each URL in a browser and confirm it loads with the logo and styling.
+Upload the 6 service HTML files **and** `index.html` to the **root** of `simplysprinklersli.com` (the same folder the homepage lives in), overwriting the versions already there — same filenames. The `index.html` in this zip differs from the live one in exactly one place: the Services panel items are now links. Then open each URL in a browser and confirm it loads with the logo, the green banner, and the footer, and check it on a phone-width screen too. Click Services and About us in the nav on a new page to confirm both panels open.
 
-## Step 2 — Homepage edits (in your existing `index.html`)
+## Step 2 — Homepage edits (done, in the included `index.html`)
 
-1. **Title tag** — change it to:
-   `Sprinkler Installation & Repair Long Island | Simply Sprinklers`
-2. **Meta description** — add this inside `<head>` if there isn't one:
-   `Underground sprinkler installation, repair, spring startup, winterization & backflow testing in Nassau County, Long Island. Licensed & insured. Free estimates. Call (516) 998-0788.`
-3. **Navigation** — add links to the new pages (Installation, Repair, Spring Startup, Winterization, Backflow Testing, Service Area). The nav block in the new pages shows the exact links to copy.
-4. **Service blurbs** — under the welcome paragraph, add one short paragraph per service with a link to its page (a sentence or two each is enough; it gives the homepage real text and links the new pages together).
+The title and meta description are already applied in the `index.html` in this zip:
+
+1. **Title tag** — now `Sprinkler Installation & Repair Long Island | Simply Sprinklers`
+2. **Meta description** — `Underground sprinkler installation, repair, spring startup, winterization & backflow testing in Nassau County, Long Island. Licensed & insured. Free estimates. Call (516) 998-0788.`
+
+Still optional:
+3. **Service blurbs** — under the welcome paragraph, add one short paragraph per service with a link to its page (a sentence or two each is enough; it gives the homepage real text and links the new pages together).
 
 ## Step 3 — Google Search Console (free)
 
 1. Go to https://search.google.com/search-console and add the property `https://www.simplysprinklersli.com` (verify ownership — DNS TXT record or HTML file upload, whichever the host makes easier).
-2. Go to **Sitemaps** and submit `https://www.simplysprinklersli.com/sitemap.xml`.
+2. Go to **Sitemaps** and submit `https://www.simplysprinklersli.com/sitemap.xml` (already live; re-submit after this upload so Google picks up the rebuilt pages).
 3. Use **URL Inspection** to request indexing for the homepage and each new page.
 4. Check back in a few days: **Pages** will show what Google indexed, and **Performance** will start showing which searches bring up the site.
 
@@ -48,4 +61,23 @@ Upload all 8 files to the **root** of `simplysprinklersli.com` (the same folder 
   ```
 - After the redirect is live, the long domain should never show the site itself again — every URL on it should land on the matching `simplysprinklersli.com` page.
 
+## Step 5 — Google Business Profile (decides "sprinklers near me")
 
+This is the fastest path to calls and the website barely affects it:
+
+1. Claim/verify the profile for 1745 Merrick Ave Suite 3A, Merrick, NY 11566 if it isn't already managed.
+2. Set the primary category to an irrigation/sprinkler category (not "Landscape Company"), add "sprinkler repair" and "sprinkler installation" as services, and set the service area to Nassau County.
+3. Add photos (trucks, jobs, crew), the logo, hours (Mon–Fri 8–3, Sat 8–12), and the website link.
+4. Ask happy customers for Google reviews. The top competitor has 328 reviews at 4.9 stars — reviews are the biggest gap here, and every one helps the map ranking.
+
+## What to expect
+
+- New pages usually take **days to a few weeks** to get indexed after the sitemap is submitted.
+- Ranking for "sprinklers long island" and town/service terms is realistic over **1–3 months** as the pages get indexed and the Business Profile gathers reviews.
+- "Sprinklers" and "sprinkler repair" with no location are national terms owned by This Old House, Wikipedia, and Angi — not realistic targets and not worth chasing; the local versions of those terms are the ones that bring customers.
+- Next step after these pages settle: one page per top town (Merrick, Bellmore, Wantagh, Massapequa, etc.) — the same pattern the competitors use — plus a short seasonal guide post (e.g. when to winterize) to earn links.
+
+## Sources used for facts in the pages
+
+- Business details (address, phone, hours, services, BBB A- rating, Angi 4.6/5) from the live site and business listings, Nov 29, 2026. Service area is Nassau County only — the business is licensed in Nassau County.
+- Long Island watering rules (odd/even schedules and no midday watering); NOAA Islip freeze dates (median last freeze ~Apr 10, median first hard freeze ~Nov 14); typical Long Island install range $1,800–$2,800 for a ~4-zone system; Angi 2026 repair range $137–$422 (avg ~$278) — all from competitor/guide pages found Nov 29, 2026, labeled in the pages as typical/market ranges, not the client's prices. The client's own prices are deliberately not stated anywhere; the call to action is the free estimate.

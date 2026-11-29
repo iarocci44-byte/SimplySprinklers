@@ -7,6 +7,10 @@
 <meta name="description" content="Simply Sprinklers serves Nassau County, Long Island — Merrick, Bellmore, Wantagh, Seaford, Massapequa, Freeport, Hempstead &amp; more. Licensed in Nassau County. Free estimates. Call (516) 998-0788.">
 <link rel="canonical" href="https://www.simplysprinklersli.com/service-area.html">
 <link rel="stylesheet" href="/style.css">
+<script src="https://kit.fontawesome.com/ac03299018.js" crossorigin="anonymous"></script>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,17 +40,16 @@
 <style>
 .page-content{max-width:1200px;margin:0 auto;padding:20px}
 .page-content ol li{color:rgb(38,93,165);font-size:18px;line-height:1.6}
-.contact-block{max-width:1200px;margin:0 auto 30px;padding:0 20px;text-align:center;color:rgb(38,93,165)}
-.contact-block p{margin:4px 0}
 </style>
 </head>
 <body>
 <nav class="container__nav">
 <div class="nav__logo--container"><a href="/"><img class="nav__logo" src="./assets/logo.png" alt="Simply Sprinklers Logo"></a></div>
 <ul class="nav__links">
-<a class="nav__link" href="/#about">About us</a>
-<a class="nav__link" href="#" id="servicesLink">Services</a>
-<a href="mailto:simplysprinklersli@gmail.com?subject=Inquiry from website" aria-label="Email us">&#9993;</a>
+<a class="nav__link" href="/">Home</a>
+<a href="#" id="nav-about" class="nav__link">About us</a>
+<a href="#" id="nav-services" class="nav__link">Services</a>
+<a href="mailto:simplysprinklersli@gmail.com?subject=Inquiry from website" target="_blank" rel="noopener noreferrer" class="nav__link"><i class="fa-regular fa-envelope"></i></a>
 </ul>
 </nav>
 <div class="promo-banner"><div class="promo-banner__content"><div class="promo-banner__text">&#127775; Ask us about our Installation packages! &#127775;<br>&#127775; Recommend your friends for a chance to get a Free 2027 Sprinkler Contract! Call for details! &#127775;</div><button class="promo-banner__close" aria-label="Close promo banner">&times;</button></div></div>
@@ -67,24 +70,33 @@
 
   <p>Also see: <a href="sprinkler-installation.html">Sprinkler Installation</a> &middot; <a href="sprinkler-repair.html">Sprinkler Repair</a> &middot; <a href="spring-startup.html">Spring Startup</a> &middot; <a href="winterization.html">Winterization</a></p>
 </main>
-<div class="container footer"><img class="footer__logo" src="./assets/logo.png" alt="Simply Sprinklers Logo"><p>&copy; 2025 Simply Sprinklers Long Island, Inc. All rights reserved.</p><p class="credit">Site design by <a href="http://christopheriarocci.me">Christopher Iarocci</a>.</p></div>
-<div class="contact-block"><p>Simply Sprinklers Long Island, Inc.</p><p>1745 Merrick Ave Suite 3A, Merrick, NY 11566</p><p>Please call or email us for a free estimate.</p><p>Phone: <a href="tel:+15169980788">(516) 998-0788</a> &middot; Email: <a href="mailto:simplysprinklersli@gmail.com">simplysprinklersli@gmail.com</a></p></div>
-<div class="modal-backdrop"></div>
-<div class="modal modal--left"><div class="modal__header"><h2>Our Services</h2><button class="modal__close">&times; Close</button></div><div class="modal__body"><ul class="services-list"><li><a href="sprinkler-installation.html">Sprinkler System Installation</a></li><li><a href="sprinkler-repair.html">Sprinkler System Repair</a></li><li><a href="winterization.html">Winterization / Blow Out</a></li><li><a href="spring-startup.html">Spring Start-Up</a></li><li><a href="backflow-testing.html">Backflow Preventer Installation &amp; Testing</a></li><li>New Heads &amp; Valves</li><li>Custom Design &amp; Layout</li></ul></div></div>
+<section id="footer"><div class="container footer"><figure class="footer__logo--container"><img class="footer__logo" src="./assets/logo-w-contact.png" alt="Simply Sprinklers Logo"></figure><p>&copy; 2025 Simply Sprinklers Long Island, Inc. All rights reserved.</p><p class="credit">Site design by <a href="http://christopheriarocci.me" target="_blank" rel="noopener noreferrer" class="nav__link">Christopher Iarocci</a>.</p></div></section>
+<div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"></div>
+<aside class="modal modal--left" id="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-title" aria-hidden="true">
+<header class="modal__header"><h2 id="services-title">Our Services</h2><button class="modal__close" id="services-close" aria-label="Close services panel">✕</button></header>
+<div class="modal__body"><ul class="services-list"><li><a href="sprinkler-installation.html">Sprinkler Installation</a></li><li><a href="sprinkler-repair.html">System Repair &amp; Maintenance</a></li><li><a href="backflow-testing.html">Backflow Prevention and Testing</a></li><li>NYS Certified Backflow Tester</li><li>Trenching &amp; Irrigation Design</li><li><a href="spring-startup.html">Seasonal Startup</a> &amp; <a href="winterization.html">Winterization</a></li><li>Smart Controller Setup</li></ul></div>
+</aside>
+<aside class="modal modal--left" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
+<header class="modal__header"><h2 id="about-title">Contact &amp; Location</h2><button class="modal__close" id="about-close" aria-label="Close contact panel">✕</button></header>
+<div class="modal__body"><address><p>Simply Sprinklers Long Island, Inc.</p><p>1745 Merrick Ave Suite 3A<br>Merrick, NY 11566</p><p>Please call or email us for a free estimate.</p><p>Phone: <a href="tel:+15169980788" class="nav__link">(516) 998-0788</a></p><p>Text: <a href="sms:+15162899577;?body=I%27m%20interested%20in%20an%20estimate.%20Please%20contact%20me." class="nav__link">Send text message</a></p><p>After Hours Text: <a href="sms:+16318380088;?body=I%27m%20interested%20in%20an%20estimate.%20Please%20contact%20me." class="nav__link">Send text message</a></p><p><a href="mailto:simplysprinklersli@gmail.com?subject=Inquiry from website" target="_blank" rel="noopener noreferrer" class="nav__link"><i class="fa-regular fa-envelope"></i></a></p></address></div>
+</aside>
 <script>
 (function(){
 var banner=document.querySelector('.promo-banner');
 var closeBtn=document.querySelector('.promo-banner__close');
 if(closeBtn&&banner){closeBtn.addEventListener('click',function(){banner.classList.add('hidden');});}
-var modal=document.querySelector('.modal--left');
-var backdrop=document.querySelector('.modal-backdrop');
-var servicesLink=document.getElementById('servicesLink');
-function openModal(){if(modal)modal.classList.add('open');if(backdrop)backdrop.classList.add('show');}
-function closeModal(){if(modal)modal.classList.remove('open');if(backdrop)backdrop.classList.remove('show');}
-if(servicesLink){servicesLink.addEventListener('click',function(e){e.preventDefault();openModal();});}
-var modalClose=document.querySelector('.modal__close');
-if(modalClose){modalClose.addEventListener('click',closeModal);}
-if(backdrop){backdrop.addEventListener('click',closeModal);}
+var servicesModal=document.getElementById('services-modal');
+var aboutModal=document.getElementById('about-modal');
+var backdrop=document.getElementById('modal-backdrop');
+function openModal(m){if(m){m.classList.add('open');m.setAttribute('aria-hidden','false');}if(backdrop){backdrop.classList.add('show');backdrop.setAttribute('aria-hidden','false');}}
+function closeModals(){if(servicesModal){servicesModal.classList.remove('open');servicesModal.setAttribute('aria-hidden','true');}if(aboutModal){aboutModal.classList.remove('open');aboutModal.setAttribute('aria-hidden','true');}if(backdrop){backdrop.classList.remove('show');backdrop.setAttribute('aria-hidden','true');}}
+var servicesLink=document.getElementById('nav-services');
+if(servicesLink){servicesLink.addEventListener('click',function(e){e.preventDefault();openModal(servicesModal);});}
+var aboutLink=document.getElementById('nav-about');
+if(aboutLink){aboutLink.addEventListener('click',function(e){e.preventDefault();openModal(aboutModal);});}
+var closes=document.querySelectorAll('.modal__close');
+for(var i=0;i<closes.length;i++){closes[i].addEventListener('click',closeModals);}
+if(backdrop){backdrop.addEventListener('click',closeModals);}
 })();
 </script>
 </body>
