@@ -19,7 +19,7 @@
 The first version used a header, footer, and CSS I invented. This version uses the real thing, taken from the actual `index.html`:
 
 - Every page links the site's own stylesheet: `<link rel="stylesheet" href="/style.css">`. That is the file that controls responsiveness (breakpoints at 768, 720, 560, and 520 px), so these pages are responsive exactly like the homepage — no separate CSS needed, and no style.css is included in this zip because the live one is already on the server.
-- The header is the homepage's header: the nav bar (logo, Home, About us, Services, mail link) and the green promo banner underneath it. The pages also load the same Font Awesome kit and Google Fonts import as the homepage, so the icons and type match. (The Home link is the one addition to the homepage's nav — the logo also links home, as on the homepage, but an explicit Home link makes the way back obvious.)
+- The header is the homepage's header, built with the homepage's exact markup: `<nav>` → `<div class="container__nav">` → `<figure class="nav__logo--container">` (the oval around the logo) and `<div class="nav__links"><ul><li><a>…` — so the responsive rules in `style.css` (links stacking at 720px, logo shrinking at 560px) apply to the new pages exactly as they do to the homepage. The only addition is a **Home** item as the first link in the list. The logo itself is not a link, same as the homepage — the Home link is the way back. The pages also load the same Font Awesome kit and Google Fonts import as the homepage, so the icons and type match.
 - The footer is exactly the homepage's footer: logo (the `logo-w-contact.png` version), copyright, design credit — nothing added.
 - The middle content is unchanged from the first version.
 - The Services panel and the Contact & Location panel are the homepage's own panels, copied exactly. On every page the Services panel items link to the service pages; the Contact panel has the address, phone, and text links.
@@ -53,14 +53,33 @@ Still optional:
 
 `simplysprinklerslongisland.com` serves the exact same site with no redirect. Google sees two identical sites and splits the ranking signals between them. Pick `simplysprinklersli.com` as the one real domain and 301-redirect the other one to it.
 
-- If the host has a **domain redirect / domain forwarding** setting, point `simplysprinklerslongisland.com` (both `www` and non-`www`) at `https://www.simplysprinklersli.com` with a permanent (301) redirect.
-- If the site runs on Apache, this `.htaccess` rule in the long domain's root does the same thing:
-  ```
-  RewriteEngine On
-  RewriteCond %{HTTP_HOST} ^(www\.)?simplysprinklerslongisland\.com$ [NC]
-  RewriteRule ^(.*)$ https://www.simplysprinklersli.com/$1 [R=301,L]
-  ```
-- After the redirect is live, the long domain should never show the site itself again — every URL on it should land on the matching `simplysprinklersli.com` page.
+**Do it with GoDaddy domain forwarding** (both domains are registered and hosted at GoDaddy; verified against GoDaddy's help page, Nov 29, 2026):
+
+1. Sign in to GoDaddy and open the **Domain Portfolio**.
+2. Select `simplysprinklerslongisland.com` to open its Domain Settings page.
+3. Select **DNS**, then select **Forwarding**.
+4. Select **Add Forwarding**, then choose **Domain** (the root domain, not a subdomain).
+5. Choose **https://** and enter the destination: `www.simplysprinklersli.com`.
+6. Choose the forwarding type **Permanent (301)** — not Temporary (302).
+7. Choose **Forward only** — do NOT choose "Forward with masking" (masking keeps the old address in the browser bar and hides the redirect from Google, which defeats the purpose).
+8. Select **Save**. If the domain has Domain Protection, GoDaddy will ask you to verify your identity first.
+
+Notes:
+- GoDaddy applies HTTPS to the forward automatically; nothing extra to do.
+- The forward covers the bare domain. To make `www.simplysprinklerslongisland.com` forward too, check in the same DNS settings that the **www CNAME record points to @**.
+- Everything on the long domain lands on the `simplysprinklersli.com` homepage (GoDaddy forwarding does not preserve page paths). That is fine here — the long domain never had its own links or rankings.
+- It usually takes effect within an hour, but can take up to 48 hours. Test in a private browser window: `simplysprinklerslongisland.com` and `www.simplysprinklerslongisland.com` should both end up at `https://www.simplysprinklersli.com/`.
+- After the redirect is live, the long domain should never show the site itself again.
+
+**Fallback if GoDaddy won't let you forward it** (can happen if the domain is attached to the hosting account as an addon domain): do the redirect on the hosting side instead. In GoDaddy's hosting File Manager, dotfiles like `.htaccess` are hidden by default — turn on "Show Hidden Files" in the File Manager settings first; if there is still no `.htaccess` file in the long domain's root, create one with this in it:
+
+```
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?simplysprinklerslongisland\.com$ [NC]
+RewriteRule ^(.*)$ https://www.simplysprinklersli.com/$1 [R=301,L]
+```
+
+That version preserves page paths (a visitor to a page on the long domain lands on the same page on the main domain).
 
 ## Step 5 — Google Business Profile (decides "sprinklers near me")
 
