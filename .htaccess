@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Long domain (if it points at this same folder) -> main domain, path preserved
+RewriteCond %{HTTP_HOST} ^(www\.)?simplysprinklerslongisland\.com$ [NC]
+RewriteRule ^(.*)$ https://www.simplysprinklersli.com/$1 [R=301,L]
+
+# http and/or non-www -> https://www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.simplysprinklersli\.com$ [NC]
+RewriteRule ^(.*)$ https://www.simplysprinklersli.com/$1 [R=301,L]
